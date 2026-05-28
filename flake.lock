@@ -713,11 +713,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796909094,
-        "narHash": "sha256-zOaUyeR62YHwjJCx5l81S1vqQfTPajAR7j1N+US/F3U=",
+        "lastModified": 1796962448,
+        "narHash": "sha256-cI3xwS+m6axz6rUKGVxc+ncN7i46owsh4ABKzrNpt/k=",
         "owner": "cfcosta",
         "repo": "heiko",
-        "rev": "69e7dea902eb58f975050dec6b431281cc730e2b",
+        "rev": "abd6b777e9aafd8d670cf50b77317501c8354042",
         "type": "github"
       },
       "original": {
