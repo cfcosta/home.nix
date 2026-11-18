@@ -21,7 +21,7 @@ in
       claude-code
       codex
       duskpi
-      tau-agent
+      heiko
     ];
 
     home-manager.users.${config.dusk.username} = _: {

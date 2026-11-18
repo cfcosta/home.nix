@@ -23,7 +23,7 @@
       url = "github:cfcosta/docbert";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        rust-overlay.follows = "rust-overlay";
+        rust-dev-tools.follows = "rust-dev-tools";
         treefmt-nix.follows = "treefmt-nix";
       };
     };
@@ -42,6 +42,14 @@
     gitignore = {
       url = "github:hercules-ci/gitignore.nix";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    heiko = {
+      url = "github:cfcosta/heiko";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        rust-dev-tools.follows = "rust-dev-tools";
+        treefmt-nix.follows = "treefmt-nix";
+      };
     };
     home-manager = {
       url = "github:nix-community/home-manager/master";
@@ -64,7 +72,6 @@
       inputs = {
         gitignore.follows = "gitignore";
         nixpkgs.follows = "nixpkgs";
-        rust-overlay.follows = "rust-overlay";
         treefmt-nix.follows = "treefmt-nix";
       };
     };
@@ -89,7 +96,7 @@
       url = "github:cfcosta/nm-wifi";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        rust-overlay.follows = "rust-overlay";
+        rust-dev-tools.follows = "rust-dev-tools";
         treefmt-nix.follows = "treefmt-nix";
       };
     };
@@ -97,17 +104,9 @@
       url = "github:powerofthe69/proton-cachyos-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    rust-overlay = {
-      url = "github:oxalica/rust-overlay";
+    rust-dev-tools = {
+      url = "github:cfcosta/rust-dev-tools.nix";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    tau-agent = {
-      url = "github:cfcosta/tau-agent";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        rust-overlay.follows = "rust-overlay";
-        treefmt-nix.follows = "treefmt-nix";
-      };
     };
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
@@ -121,7 +120,6 @@
       nix-darwin,
       nixos-generators,
       nixpkgs,
-      rust-overlay,
       ...
     }@inputs:
     let
@@ -143,7 +141,6 @@
               inherit system;
 
               overlays = [
-                (import rust-overlay)
                 (import ./packages inputs)
                 inputs.proton-cachyos.overlays.default
               ];

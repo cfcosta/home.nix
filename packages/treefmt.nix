@@ -64,16 +64,14 @@ let
       rustfmt = {
         enable = true;
 
-        # Just the standalone `rustfmt` component, not the whole `default`
-        # nightly toolchain. The `default` profile drags rustc/cargo/rust-std
-        # plus ~0.7 GiB of rust-docs into the closure of everything that wires
-        # this formatter in (here: jujutsu's `jj fix`, which lands in the home
-        # closure). rustfmt parses Rust itself and needs none of that.
-        package = pkgs.rust-bin.nightly.latest.rustfmt.overrideAttrs (oldAttrs: {
-          meta = (oldAttrs.meta or { }) // {
-            mainProgram = "rustfmt";
-          };
-        });
+        # rustfmt alone, from the nightly the Rust projects format with:
+        # their rustfmt.toml import options are nightly-only. A toolchain
+        # would bring rustc, cargo and rust-std into the closure of
+        # everything that wires this formatter in (here: jujutsu's
+        # `jj fix`, which lands in the home closure).
+        package = inputs.rust-dev-tools.rustfmt pkgs (
+          inputs.rust-dev-tools.version.fromToolchain "nightly" "2026-08-04"
+        );
       };
     };
   };
