@@ -415,11 +415,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795050024,
-        "narHash": "sha256-y+2XBVYrOVUAxQ5tnajJUxC8x4o0+fSuLGIpUogcbMA=",
+        "lastModified": 1795054372,
+        "narHash": "sha256-/ndIGd6/m+zU8/IuxDalLlXc3s1yvssBW8ueYVZxhe4=",
         "owner": "cfcosta",
         "repo": "docbert",
-        "rev": "d5105969778af7602c36207a86e839a3e83651a8",
+        "rev": "dc75aa5194f276c62174d63ee3620bb1b35ecfc5",
         "type": "github"
       },
       "original": {
