@@ -27,6 +27,8 @@ let
         "*.lock"
         "*.md"
         "*.png"
+        # Written by rust-dev-tools.nix's unit planner.
+        "rust-units.json"
         "*.svg"
         "*ignore"
         ".envrc"

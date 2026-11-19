@@ -415,11 +415,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795046348,
-        "narHash": "sha256-BArv9c1nHOnVP3ws9y0XoSwZ0UOpVpQQ2INF/FTvhBM=",
+        "lastModified": 1795050024,
+        "narHash": "sha256-y+2XBVYrOVUAxQ5tnajJUxC8x4o0+fSuLGIpUogcbMA=",
         "owner": "cfcosta",
         "repo": "docbert",
-        "rev": "cc0d452ccdefb733e4321b91fd0615a4106b2518",
+        "rev": "d5105969778af7602c36207a86e839a3e83651a8",
         "type": "github"
       },
       "original": {
@@ -860,11 +860,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795046942,
-        "narHash": "sha256-W+NzK9W9xhgWMTIiyX71CJd0HE9TGvULqLDM04wptLY=",
+        "lastModified": 1795051664,
+        "narHash": "sha256-kb7ibfRI+Jp0w3QiPGIubKuTWT1uAfCDETg/ulHSqlc=",
         "owner": "cfcosta",
         "repo": "heiko",
-        "rev": "255e67cd86a7221fe729a969220b6890bbf3b7b6",
+        "rev": "3634ef078fbc5d489e19da745732644586eb1f59",
         "type": "github"
       },
       "original": {
@@ -1693,11 +1693,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795046226,
-        "narHash": "sha256-Ay49plJ2WkeA1Irw9pzWJvoH+np8HLh4l086kH24lBw=",
+        "lastModified": 1795049000,
+        "narHash": "sha256-bGh8XmwOECFcIgr40xxn8VJ3cVcpTrdjYeHbAXbNtHk=",
         "owner": "cfcosta",
         "repo": "nm-wifi",
-        "rev": "8c89d579c05a5b1ea08ce7333cdd46768707f90a",
+        "rev": "c27bd7d5f02d3e82aca0181db852253f0f2f23f3",
         "type": "github"
       },
       "original": {
