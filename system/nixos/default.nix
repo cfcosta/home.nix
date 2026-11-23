@@ -176,6 +176,11 @@ in
       rtkit.enable = true;
     };
 
+    # auditd already keeps the execve records in /var/log/audit. Copying them
+    # into the journal too made them crowd out everything else under the 200M
+    # cap, so the logs for the start of each boot were gone within hours.
+    systemd.sockets.systemd-journald-audit.wantedBy = mkForce [ ];
+
     # Make clock compatible with windows (for dual boot)
     time.hardwareClockInLocalTime = true;
 

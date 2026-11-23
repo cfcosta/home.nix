@@ -13,6 +13,10 @@ in
       loader = {
         efi.canTouchEfiVariables = true;
 
+        # The default 5s menu wait was the single largest fixed cost in boot.
+        # Holding a key during boot still brings the menu up.
+        timeout = lib.mkDefault 1;
+
         systemd-boot = {
           enable = lib.mkDefault true;
           memtest86.enable = true;
