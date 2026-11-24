@@ -24,7 +24,14 @@ in
         enableOnBoot = false;
       };
 
-      libvirtd = { inherit (cfg.libvirt) enable; };
+      libvirtd = {
+        inherit (cfg.libvirt) enable;
+
+        # The default "suspend" writes each running guest's RAM to disk at
+        # shutdown, so shutdown takes as long as that write. Shut guests down
+        # cleanly instead; none of them needs its in-memory state kept.
+        onShutdown = "shutdown";
+      };
     };
 
     # Still bring docker up at boot, so containers with restart policies come

@@ -176,10 +176,18 @@ in
       rtkit.enable = true;
     };
 
-    # auditd already keeps the execve records in /var/log/audit. Copying them
-    # into the journal too made them crowd out everything else under the 200M
-    # cap, so the logs for the start of each boot were gone within hours.
-    systemd.sockets.systemd-journald-audit.wantedBy = mkForce [ ];
+    systemd = {
+      # auditd already keeps the execve records in /var/log/audit. Copying them
+      # into the journal too made them crowd out everything else under the 200M
+      # cap, so the logs for the start of each boot were gone within hours.
+      sockets.systemd-journald-audit.wantedBy = mkForce [ ];
+
+      # One hung unit used to hold shutdown for the full 90s default. Units
+      # that need longer (e.g. the homelab VM's graceful SSH poweroff) set
+      # their own TimeoutStopSec, which this doesn't override.
+      settings.Manager.DefaultTimeoutStopSec = "15s";
+      user.settings.Manager.DefaultTimeoutStopSec = "15s";
+    };
 
     # Make clock compatible with windows (for dual boot)
     time.hardwareClockInLocalTime = true;
