@@ -26,6 +26,18 @@ let
   cfg = config.dusk.system.nixos.desktop.hyprland;
   hyprlandPkgs = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system};
 
+  # hyprland-share-picker embeds a libstdc++ header path from an assertion
+  # message, and that one string kept the whole compiler (~281 MB of gcc) in
+  # the closure at runtime. The path is never opened, so blanking its hash is
+  # safe. The unwrapped compiler is read from the cc wrapper, so this follows
+  # whatever stdenv the Hyprland flake builds with.
+  xdg-desktop-portal-hyprland = hyprlandPkgs.xdg-desktop-portal-hyprland.overrideAttrs (old: {
+    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.removeReferencesTo ];
+    postFixup = (old.postFixup or "") + ''
+      find $out -type f -exec remove-references-to -t "$(cat $NIX_CC/nix-support/orig-cc)" '{}' +
+    '';
+  });
+
   mod = "SUPER";
 
   launchTerm = cmd: "${pkgs.ghostty}/bin/ghostty --class=com.mitchellh.ghostty.floating -e ${cmd}";
@@ -513,7 +525,7 @@ in
         withUWSM = true;
         xwayland.enable = true;
         package = hyprlandPkgs.hyprland;
-        portalPackage = hyprlandPkgs.xdg-desktop-portal-hyprland;
+        portalPackage = xdg-desktop-portal-hyprland;
       };
     };
 

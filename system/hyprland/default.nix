@@ -60,7 +60,6 @@ in
         telegram-desktop
         todoist-electron
         transmission_4-gtk
-        unityhub
         vlc
         wl-clipboard-rs
         zathura
@@ -94,6 +93,11 @@ in
     };
 
     hardware.graphics.enable = true;
+
+    # graphical-desktop.nix turns speechd on for every desktop, and with its
+    # espeak-ng and mbrola voices that is ~700 MB of closure. Nothing here
+    # uses text-to-speech.
+    services.speechd.enable = false;
 
     home-manager.users.${config.dusk.username} = { lib, ... }: {
       catppuccin.kvantum.enable = false;
