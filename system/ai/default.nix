@@ -12,7 +12,6 @@ in
 {
   imports = [
     ./codex-desktop.nix
-    ./playwright.nix
   ];
 
   config = {

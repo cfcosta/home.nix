@@ -1,17 +1,13 @@
-# The Codex desktop app.
+# The Codex desktop app, on darwin only, from the official `codex-app` cask.
 #
-# On Linux it comes from the community repackaging of OpenAI's official Linux
-# build, https://github.com/ilysenko/codex-desktop-linux, since OpenAI ships no
-# Nix-installable artifact. On darwin it is the official `codex-app` cask.
-{ flavor, pkgs, ... }: {
-  config =
-    if (flavor == "nixos") then
-      { environment.systemPackages = [ pkgs.codex-desktop ]; }
-    else
-      {
-        homebrew = {
-          enable = true;
-          casks = [ "codex-app" ];
-        };
-      };
+# Linux used the community repackaging at
+# https://github.com/ilysenko/codex-desktop-linux, but at ~2.2 GB it was one of
+# the largest paths in the NixOS closure, so it was dropped there.
+{ flavor, lib, ... }: {
+  config = lib.optionalAttrs (flavor != "nixos") {
+    homebrew = {
+      enable = true;
+      casks = [ "codex-app" ];
+    };
+  };
 }

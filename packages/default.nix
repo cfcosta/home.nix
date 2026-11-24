@@ -1,7 +1,6 @@
 inputs: _: super:
 let
-  inherit (super) lib;
-  inherit (super.stdenv.hostPlatform) isLinux system;
+  inherit (super.stdenv.hostPlatform) system;
 in
 {
   inherit (inputs.docbert.packages.${system}) docbert docbert-cuda;
@@ -19,7 +18,4 @@ in
   nm-wifi = inputs.nm-wifi.packages.${system}.default;
   romm-save-sync = super.callPackage ./romm-save-sync { };
   heiko = inputs.heiko.packages.${system}.default;
-}
-// lib.optionalAttrs isLinux {
-  inherit (inputs.codex-desktop-linux.packages.${system}) codex-desktop;
 }

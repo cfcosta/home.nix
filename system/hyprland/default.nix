@@ -45,11 +45,9 @@ in
       };
 
       systemPackages = with pkgs; [
-        blender
         brave
         crosspipe
         discord
-        firefox
         gnome-calculator
         gparted-full
         imv
