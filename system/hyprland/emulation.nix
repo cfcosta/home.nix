@@ -15,8 +15,8 @@ let
   # GameCube and Wii are absent on purpose: libretro has no core for the first
   # three, and the Dolphin core that would cover the other two writes GameCube
   # saves into a single memory card image shared by the whole library, which no
-  # save sync can trace back to a game. Standalone eden, cemu, rpcs3 and
-  # dolphin below cover all five.
+  # save sync can trace back to a game. Standalone cemu, rpcs3 and dolphin below
+  # cover all but the Switch, which nothing here emulates.
   retroarch = pkgs.retroarch-bare.wrapper {
     cores = with pkgs.libretro; [
       beetle-psx-hw # psx
@@ -119,16 +119,8 @@ in
     environment.systemPackages = with pkgs; [
       # Multi-system emulation for everything in the RomM library that has a
       # libretro core. BIOS/keys that some cores need (PSX, Sega CD, 3DS) are
-      # user-supplied under ~/.config/retroarch/system, same deal as eden's
-      # keys below.
+      # user-supplied under ~/.config/retroarch/system.
       retroarch
-
-      # Switch emulator, from the Yuzu/Sudachi lineage. Qt6 with qtwayland and
-      # a direct gamemode link, so it slots into the Hyprland session and picks
-      # up the gamemode daemon gaming.nix runs. Decryption keys (prod.keys,
-      # title.keys) are user-supplied under ~/.local/share/eden/keys — nothing
-      # shippable from here.
-      eden
 
       # PS3 emulator. nixpkgs tags it unfree *only* because it vendors wolfSSL,
       # which relicensed to GPL-3.0-or-later — arguably incompatible with
@@ -142,7 +134,7 @@ in
 
       # GameCube and Wii, wrapped above with the ROM library and the save
       # layout already pointed at. What is still user-supplied -- same deal as
-      # eden's keys and RPCS3's firmware -- is the dumps themselves being
+      # RPCS3's firmware -- is the dumps themselves being
       # unpacked: Dolphin reads .iso/.gcm/.ciso/.rvz/.wbfs and friends but has
       # no notion of a zip, which is how RomM stores most of this library, so a
       # zipped dump is invisible to the game list no matter where it points.
@@ -152,8 +144,8 @@ in
       # .wud/.wux/.iso/.wua/.wuhb and extracted content/code/meta title
       # folders, and nothing else -- the .7z the Wii U dumps ship in is not on
       # that list, so those have to be unpacked in the library to be visible.
-      # No keys or firmware needed; unlike eden and rpcs3, Cemu decrypts retail
-      # titles on its own.
+      # No keys or firmware needed; unlike rpcs3, Cemu decrypts retail titles
+      # on its own.
       cemu
     ];
 

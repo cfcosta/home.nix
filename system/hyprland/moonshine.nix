@@ -25,7 +25,6 @@ let
   steam = "/run/current-system/sw/bin/steam";
   heroic = "/run/current-system/sw/bin/heroic";
   retroarch = "/run/current-system/sw/bin/retroarch";
-  eden = "/run/current-system/sw/bin/eden";
   rpcs3 = "/run/current-system/sw/bin/rpcs3";
   dolphin = "/run/current-system/sw/bin/dolphin-emu";
   bash = "/run/current-system/sw/bin/bash";
@@ -121,7 +120,7 @@ in
             }
           ]
           # Standalone emulator library UIs. Hosts with per-game entries can
-          # hide Eden/RPCS3 without affecting other installations.
+          # hide RPCS3 without affecting other installations.
           ++ optionals emulation.enable [
             {
               title = "RetroArch";
@@ -130,12 +129,6 @@ in
             {
               title = "Dolphin";
               command = [ dolphin ];
-            }
-          ]
-          ++ optionals (emulation.enable && cfg.edenLauncher.enable) [
-            {
-              title = "Eden";
-              command = withStreamingAudio [ eden ];
             }
           ]
           ++ optionals (emulation.enable && cfg.rpcs3Launcher.enable) [

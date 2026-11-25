@@ -193,7 +193,7 @@ in
 
             emulation = {
               enable = mkEnabledOption {
-                description = "Whether or not to enable console emulators (RetroArch, RPCS3, Eden, Dolphin, Cemu)";
+                description = "Whether or not to enable console emulators (RetroArch, RPCS3, Dolphin, Cemu)";
                 parent = cfg.desktop.gaming.enable;
               };
 
@@ -214,12 +214,6 @@ in
                 type = types.bool;
                 default = true;
                 description = "Include the RPCS3 library UI in Moonlight, unless a host supplies per-game launchers";
-              };
-
-              edenLauncher.enable = mkOption {
-                type = types.bool;
-                default = true;
-                description = "Include the Eden library UI in Moonlight, unless a host supplies per-game launchers";
               };
 
               enable = mkEnabledOption {

@@ -1,4 +1,4 @@
-"""Export local RomM Switch and PS3 games for Moonshine's desktop scanner."""
+"""Export local RomM PS3 games for Moonshine's desktop scanner."""
 
 import argparse
 import fcntl
@@ -14,7 +14,7 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
-PLATFORM_NAMES = {"switch": "Switch", "ps3": "PS3"}
+PLATFORM_NAMES = {"ps3": "PS3"}
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -88,29 +88,14 @@ def local_game(rom, root):
     name = Path(rom["fs_name"])
     if name.is_absolute() or ".." in name.parts or not name.parts:
         return None
-    platform = rom.get("platform_fs_slug", "switch")
+    platform = rom.get("platform_fs_slug", "ps3")
     if platform not in PLATFORM_NAMES:
         return None
     library = (root / platform).resolve()
     location = (library / name).resolve()
     if not location.is_relative_to(library):
         return None
-    if platform == "ps3":
-        return local_ps3_game(location, library)
-    candidates = []
-    for path in location.rglob("*") if location.is_dir() else [location]:
-        if path.suffix.lower() not in {".xci", ".nsp"} or not path.is_file():
-            continue
-        # This library tags dumps with their Switch title ID: base IDs end in
-        # 000, update IDs in 800, DLC IDs are different again. Fail closed for
-        # untagged files instead of accidentally treating an update as a game.
-        ids = re.findall(r"\[([0-9a-fA-F]{16})\]", path.name)
-        if len(ids) != 1 or not ids[0].startswith("010") or not ids[0].endswith("000"):
-            continue
-        resolved = path.resolve()
-        if resolved.is_relative_to(library):
-            candidates.append(resolved)
-    return candidates[0] if len(candidates) == 1 else None
+    return local_ps3_game(location, library)
 
 
 def local_ps3_game(location, library):
@@ -139,9 +124,8 @@ def desktop_value(value):
     )
 
 
-def desktop_entry(title, game, cover, platform="switch"):
+def desktop_entry(title, game, cover, platform="ps3"):
     command = {
-        "switch": ["/run/current-system/sw/bin/eden", "-f", "-g"],
         "ps3": ["/run/current-system/sw/bin/rpcs3", "--no-gui", "--fullscreen"],
     }[platform]
     args = [
