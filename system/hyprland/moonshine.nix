@@ -8,7 +8,6 @@ let
   inherit (lib) mkIf optionals;
 
   cfg = config.dusk.system.nixos.desktop.moonshine;
-  emulation = config.dusk.system.nixos.desktop.emulation;
   gaming = config.dusk.system.nixos.desktop.gaming;
 
   inherit (config.dusk) username;
@@ -20,13 +19,9 @@ let
   # every Steam/Heroic bump, restarting the service each time. Steam in
   # particular *must* come from the system path: programs.steam installs an FHS
   # wrapper carrying protontricks and the proton-cachyos compat packages, which
-  # a plain pkgs.steam would not. The emulators land on the same path from
-  # emulation.nix's environment.systemPackages, so the same reasoning applies.
+  # a plain pkgs.steam would not.
   steam = "/run/current-system/sw/bin/steam";
   heroic = "/run/current-system/sw/bin/heroic";
-  retroarch = "/run/current-system/sw/bin/retroarch";
-  rpcs3 = "/run/current-system/sw/bin/rpcs3";
-  dolphin = "/run/current-system/sw/bin/dolphin-emu";
   bash = "/run/current-system/sw/bin/bash";
 
   # SDL2-compat/SDL3 can select native PipeWire and bypass PULSE_SERVER.
@@ -107,36 +102,17 @@ in
         # store, settings). Upstream's default application list points at
         # /usr/bin/steam, which does not exist here, so this replaces it
         # wholesale.
-        application =
-          optionals config.programs.steam.enable [
-            {
-              title = "Steam";
-              command = withStreamingAudio [
-                steam
-                "steam://open/bigpicture"
-              ];
-              pre_command = [ closeDesktopSteam ];
-              launch_timeout_secs = steamLaunchTimeout;
-            }
-          ]
-          # Standalone emulator library UIs. Hosts with per-game entries can
-          # hide RPCS3 without affecting other installations.
-          ++ optionals emulation.enable [
-            {
-              title = "RetroArch";
-              command = [ retroarch ];
-            }
-            {
-              title = "Dolphin";
-              command = [ dolphin ];
-            }
-          ]
-          ++ optionals (emulation.enable && cfg.rpcs3Launcher.enable) [
-            {
-              title = "RPCS3";
-              command = [ rpcs3 ];
-            }
-          ];
+        application = optionals config.programs.steam.enable [
+          {
+            title = "Steam";
+            command = withStreamingAudio [
+              steam
+              "steam://open/bigpicture"
+            ];
+            pre_command = [ closeDesktopSteam ];
+            launch_timeout_secs = steamLaunchTimeout;
+          }
+        ];
 
         # Scanners keep the Moonlight app list in sync with what is actually
         # installed, so games do not have to be enumerated here by hand. Only

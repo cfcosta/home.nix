@@ -191,31 +191,7 @@ in
               };
             };
 
-            emulation = {
-              enable = mkEnabledOption {
-                description = "Whether or not to enable console emulators (RetroArch, RPCS3, Dolphin, Cemu)";
-                parent = cfg.desktop.gaming.enable;
-              };
-
-              # Four consumers: RetroArch browses it, Dolphin lists it as its
-              # only ISO path, Cemu scans its wiiu/ subfolder, and
-              # romm-save-sync reads the dumps there to identify saves that
-              # name their game by an id nothing else on disk resolves -- 3DS
-              # title ids for Citra, GameCube and Wii game ids for Dolphin.
-              romsDirectory = mkOption {
-                type = types.str;
-                description = "RomM's ROM library as checked out on this machine";
-                default = "${config.dusk.folders.code}/cfcosta/homelab.nix/data/media/Roms/roms";
-              };
-            };
-
             moonshine = {
-              rpcs3Launcher.enable = mkOption {
-                type = types.bool;
-                default = true;
-                description = "Include the RPCS3 library UI in Moonlight, unless a host supplies per-game launchers";
-              };
-
               enable = mkEnabledOption {
                 description = "Whether or not to stream games to Moonlight clients (Moonshine)";
                 parent = cfg.desktop.gaming.enable;

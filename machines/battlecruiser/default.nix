@@ -6,8 +6,6 @@
     ./keyboard.nix
     ./monitors.nix
     ./networking.nix
-    ./romm-moonshine.nix
-    ./romm-save-sync.nix
   ];
 
   config = {
@@ -40,8 +38,8 @@
     };
 
     # Keep this user's systemd instance running at boot and across logouts, so
-    # the homelab-vm, jobcrawler and romm-save-sync units (user services, in
-    # the sibling files of the same name) are genuinely always-on rather than
+    # the homelab-vm and jobcrawler units (user services, in the sibling
+    # files of the same name) are genuinely always-on rather than
     # tied to a graphical login — without lingering, user units start at first
     # login and are torn down when the last session ends. Linger was already on
     # here (set by hand via `loginctl enable-linger`); declaring it makes that

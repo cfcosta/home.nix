@@ -40,17 +40,10 @@
             gaming.enable = true;
             hyprland.enable = true;
 
-            # Emulators default to following gaming.enable, but they have no
-            # place on an installer image: nothing here can supply the console
-            # keys or firmware they need, and RPCS3 has no binary cache (see
-            # system/hyprland/emulation.nix), so leaving them on would make
-            # every ISO build compile it from source.
-            emulation.enable = false;
-
-            # Same reasoning for the streaming server: an installer image has
-            # no Steam library to stream and no pairing state to keep, and
-            # moonshine is built from source (no binary cache), so leaving it
-            # on would only make every ISO build compile a Rust workspace.
+            # An installer image has no Steam library to stream and no pairing
+            # state to keep, and moonshine is built from source (no binary
+            # cache), so leaving it on would only make every ISO build compile
+            # a Rust workspace.
             moonshine.enable = false;
           };
         };
