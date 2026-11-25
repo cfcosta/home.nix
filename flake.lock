@@ -1,21 +1,5 @@
 {
   "nodes": {
-    "aiken-neovim": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1764931480,
-        "narHash": "sha256-1JlJlNfMmn2/BIz8rzy5+VJZ2gnjmxAiIG6Q5pB/ZDY=",
-        "owner": "aiken-lang",
-        "repo": "editor-integration-nvim",
-        "rev": "7f4848e49d33ebc5aa0e0b594e3e2d8b6db23379",
-        "type": "github"
-      },
-      "original": {
-        "owner": "aiken-lang",
-        "repo": "editor-integration-nvim",
-        "type": "github"
-      }
-    },
     "aquamarine": {
       "inputs": {
         "hyprutils": [
@@ -226,11 +210,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793337590,
-        "narHash": "sha256-IqNCBUcfvrhXOpymrTP31n3sgQ6lZOwqzlWBwK80ahw=",
+        "lastModified": 1795243217,
+        "narHash": "sha256-cw2UtI7X4a66YPJfVDAaJyb2vh4laQmO5BWyWRQ+Wgo=",
         "owner": "caelestia-dots",
         "repo": "cli",
-        "rev": "f660eb88d7a4a958a5199f000679e2f530364870",
+        "rev": "c4e1b09c2922ebe2f543f7298b91a10681160eec",
         "type": "github"
       },
       "original": {
@@ -420,11 +404,11 @@
         "quickshell": "quickshell"
       },
       "locked": {
-        "lastModified": 1790272750,
-        "narHash": "sha256-pSLsY2vEF4E+8EEOQCaQarYALAc7l2wr0R2RA7SrGfw=",
+        "lastModified": 1795616828,
+        "narHash": "sha256-l0Xwe/E+ry++4VokOUylxnxWr/MYRlm618wBl6BIMJU=",
         "owner": "cfcosta",
         "repo": "dusk-shell",
-        "rev": "86f6af7d010a533aff8e3ea02e954326909938b8",
+        "rev": "2fcac3a9dfeba25c5b55a105ba3ed6e5b79d5694",
         "type": "github"
       },
       "original": {
@@ -1312,7 +1296,6 @@
     },
     "neovim": {
       "inputs": {
-        "aiken-neovim": "aiken-neovim",
         "beancount-nvim": "beancount-nvim",
         "blink-cmp": "blink-cmp",
         "blink-lib": "blink-lib_2",
@@ -1354,11 +1337,11 @@
         "which-key": "which-key"
       },
       "locked": {
-        "lastModified": 1795562203,
-        "narHash": "sha256-myFiHbV6O8Bcz/De2Mj6zNjCVvhOXtwep2MYtQRFSYw=",
+        "lastModified": 1795615895,
+        "narHash": "sha256-/pTQpsEETDiebfGnIdNr3oRSQB8ZCQm7pBDE/xY7BpU=",
         "owner": "cfcosta",
         "repo": "neovim.nix",
-        "rev": "310f3e7aed6553a811b42f19816b158dd819adfa",
+        "rev": "1f118e2c3f943cedd81ed337715050eeebd26018",
         "type": "github"
       },
       "original": {
