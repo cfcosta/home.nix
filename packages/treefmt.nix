@@ -52,7 +52,6 @@ let
     };
 
     programs = {
-      clang-format.enable = true;
       deadnix.enable = true;
       nixfmt.enable = true;
       oxfmt.enable = true;
