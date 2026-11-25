@@ -44,7 +44,6 @@ in
       };
 
       systemPackages = with pkgs; [
-        brave
         crosspipe
         discord
         gnome-calculator
@@ -56,7 +55,6 @@ in
         pinta
         scrcpy
         slack
-        telegram-desktop
         todoist-electron
         transmission_4-gtk
         vlc

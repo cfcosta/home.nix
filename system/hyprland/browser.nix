@@ -46,12 +46,6 @@ let
     port = 9222;
   };
 
-  braveRemoteDebug = mkRemoteDebugBrowser {
-    binary = "brave";
-    package = pkgs.brave;
-    port = 9224;
-  };
-
   mkBrowserDesktopEntry =
     {
       name,
@@ -88,10 +82,7 @@ in
 
     home-manager.users.${config.dusk.username} = _: {
       home = {
-        packages = [
-          chromiumRemoteDebug
-          braveRemoteDebug
-        ];
+        packages = [ chromiumRemoteDebug ];
 
         file = {
           ".local/share/applications/chromium-browser.desktop".text = mkBrowserDesktopEntry {
@@ -100,25 +91,11 @@ in
             exec = "${chromiumRemoteDebug}/bin/chromium-remote-debug";
             startupWMClass = "chromium-browser";
           };
-
-          ".local/share/applications/brave-browser.desktop".text = mkBrowserDesktopEntry {
-            name = "Brave Web Browser";
-            icon = "brave-browser";
-            exec = "${braveRemoteDebug}/bin/brave-remote-debug";
-          };
         };
       };
 
       programs = {
-        bash.shellAliases = {
-          brave = "brave-remote-debug";
-          chromium = "chromium-remote-debug";
-        };
-
-        brave = {
-          enable = true;
-          inherit extensions;
-        };
+        bash.shellAliases.chromium = "chromium-remote-debug";
 
         chromium = {
           enable = true;

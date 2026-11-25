@@ -24,7 +24,6 @@
         "steam"
         "syncthing-app"
         "tailscale-app"
-        "telegram"
         "todoist-app"
         "vlc"
         "whatsapp"

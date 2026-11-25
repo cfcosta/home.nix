@@ -8,7 +8,6 @@ let
   inherit (lib) mkIf optionals;
 
   cfg = config.dusk.system.nixos.desktop.moonshine;
-  gaming = config.dusk.system.nixos.desktop.gaming;
 
   inherit (config.dusk) username;
 
@@ -16,12 +15,11 @@ let
   # store path, for two reasons. Moonshine resolves commands against the system
   # unit's PATH (systemd's default, not a login shell's), so a bare `steam`
   # would not resolve; and a store path would change the generated config on
-  # every Steam/Heroic bump, restarting the service each time. Steam in
+  # every Steam bump, restarting the service each time. Steam in
   # particular *must* come from the system path: programs.steam installs an FHS
   # wrapper carrying protontricks and the proton-cachyos compat packages, which
   # a plain pkgs.steam would not.
   steam = "/run/current-system/sw/bin/steam";
-  heroic = "/run/current-system/sw/bin/heroic";
   bash = "/run/current-system/sw/bin/bash";
 
   # SDL2-compat/SDL3 can select native PipeWire and bypass PULSE_SERVER.
@@ -118,35 +116,24 @@ in
         # installed, so games do not have to be enumerated here by hand. Only
         # the launchers gaming.nix installs are scanned here. A host can add a
         # desktop scanner pointed at a directory of generated game launchers.
-        application_scanner =
-          optionals config.programs.steam.enable [
-            {
-              type = "steam";
-              # NixOS's Steam uses the default library location.
-              library = "$HOME/.local/share/Steam";
-              command = withStreamingAudio [
-                steam
-                "-bigpicture"
-                "steam://rungameid/{game_id}"
-              ];
-              # Every scanned game launches through a steam:// URL too, so it
-              # hits the same single-instance forwarding problem as the Big
-              # Picture entry above. The scanner applies this to each
-              # application it produces.
-              pre_command = [ closeDesktopSteam ];
-              launch_timeout_secs = steamLaunchTimeout;
-            }
-          ]
-          ++ optionals gaming.enable [
-            {
-              type = "heroic";
-              command = [
-                heroic
-                "--no-gui"
-                "heroic://launch?appName={app_name}&runner={runner}"
-              ];
-            }
-          ];
+        application_scanner = optionals config.programs.steam.enable [
+          {
+            type = "steam";
+            # NixOS's Steam uses the default library location.
+            library = "$HOME/.local/share/Steam";
+            command = withStreamingAudio [
+              steam
+              "-bigpicture"
+              "steam://rungameid/{game_id}"
+            ];
+            # Every scanned game launches through a steam:// URL too, so it
+            # hits the same single-instance forwarding problem as the Big
+            # Picture entry above. The scanner applies this to each
+            # application it produces.
+            pre_command = [ closeDesktopSteam ];
+            launch_timeout_secs = steamLaunchTimeout;
+          }
+        ];
       };
 
       # A Moonlight client sitting idle on its Computers screen probes the HTTPS
