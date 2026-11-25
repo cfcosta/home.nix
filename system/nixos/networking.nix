@@ -55,5 +55,10 @@ in
     # Work around fix for nm-online-service from stalling on WireGuard interface.
     # https://github.com/NixOS/nixpkgs/issues/180175
     systemd.services.tailscaled.after = [ "systemd-networkd-wait-online.service" ];
+
+    # tailscaled is ordered after NetworkManager-wait-online, and docker pulls
+    # network-online.target into the boot transaction, so multi-user.target
+    # waited ~4s for DHCP. Nothing here needs a routable network before login.
+    systemd.services.NetworkManager-wait-online.enable = false;
   };
 }
