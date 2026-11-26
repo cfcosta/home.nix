@@ -54,5 +54,16 @@ in
     };
 
     services.xserver.videoDrivers = [ "nvidia" ];
+
+    # The generator runs `udevadm settle` first, so as a multi-user.target
+    # dependency it held boot until every device was probed (~4s). Only
+    # containers read the CDI spec it writes: start it with docker instead,
+    # which docker-boot already brings up outside the boot path.
+    systemd.services.nvidia-container-toolkit-cdi-generator =
+      lib.mkIf config.hardware.nvidia-container-toolkit.enable
+        {
+          wantedBy = lib.mkForce [ "docker.service" ];
+          before = [ "docker.service" ];
+        };
   };
 }
