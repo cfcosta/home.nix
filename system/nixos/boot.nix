@@ -19,6 +19,10 @@ in
 
         systemd-boot = {
           enable = lib.mkDefault true;
+
+          # The initrd carries the NVIDIA driver and GSP firmware (~211 MB),
+          # so three generations no longer fit on a 511 MB ESP.
+          configurationLimit = lib.mkDefault 2;
           memtest86.enable = true;
         };
       };
