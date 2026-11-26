@@ -5,7 +5,14 @@
   ];
 
   config = {
-    boot.initrd.kernelModules = [ "kvm-amd" ];
+    boot = {
+      initrd.kernelModules = [ "kvm-amd" ];
+
+      # The 7950X3D's Radeon 610M has nothing plugged into it; every display
+      # is on the RTX. Not loading amdgpu keeps it from initializing alongside
+      # the NVIDIA driver at boot.
+      blacklistedKernelModules = [ "amdgpu" ];
+    };
 
     fileSystems = {
       "/" = {
