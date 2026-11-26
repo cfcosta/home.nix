@@ -427,14 +427,16 @@
         ],
         "peekaboo-src": "peekaboo-src",
         "pstack-src": "pstack-src",
+        "sales-machine-scaffold-src": "sales-machine-scaffold-src",
+        "security-audit-src": "security-audit-src",
         "skill-duckdb-skills": "skill-duckdb-skills"
       },
       "locked": {
-        "lastModified": 1793382486,
-        "narHash": "sha256-1l7qALtrj1XyJwCNwPC6zdkK87NKB1ee5Rh1TT8Zvns=",
+        "lastModified": 1795746696,
+        "narHash": "sha256-Z7oQmgb9G5oHkwl4EwwYKXA3i6vwng52c3QRhpFBNxA=",
         "owner": "cfcosta",
         "repo": "duskpi",
-        "rev": "cd585114061901c21363957a881b0be7a3e3dbc0",
+        "rev": "e027da1719ee9e12e8833a8901c41a645f08c104",
         "type": "github"
       },
       "original": {
@@ -1955,6 +1957,38 @@
       "original": {
         "owner": "mrcjkb",
         "repo": "rustaceanvim",
+        "type": "github"
+      }
+    },
+    "sales-machine-scaffold-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795455284,
+        "narHash": "sha256-ES0kjz6pzo7Uf3mttZPaPkFoONpCCIH0wzvxnTkg8a0=",
+        "owner": "devton",
+        "repo": "sales-machine-scaffold",
+        "rev": "20ebfe88bae915c4c131952b288e2a05084aaf2f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "devton",
+        "repo": "sales-machine-scaffold",
+        "type": "github"
+      }
+    },
+    "security-audit-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789414134,
+        "narHash": "sha256-oVVACjotkHvllQGxEP8yWaEt4c3GxT0d909TUM5P3NM=",
+        "owner": "cloudflare",
+        "repo": "security-audit-skill",
+        "rev": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cloudflare",
+        "repo": "security-audit-skill",
         "type": "github"
       }
     },
