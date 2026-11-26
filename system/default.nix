@@ -119,7 +119,14 @@ in
     networking.hostName = hostname;
 
     nix = {
-      gc.automatic = true;
+      gc = {
+        automatic = true;
+
+        # Without an age, gc only drops unreferenced paths and every old
+        # home-manager and system generation stays rooted forever.
+        options = "--delete-older-than 14d";
+      };
+
       optimise.automatic = true;
 
       nixPath = mkForce [ "/etc/nix/inputs" ];
@@ -132,6 +139,11 @@ in
       settings = {
         accept-flake-config = true;
         allow-import-from-derivation = true;
+
+        # Collect garbage during builds when free space drops below 20 GiB,
+        # until 60 GiB is free, so a large build can't fill the disk.
+        min-free = 20 * 1024 * 1024 * 1024;
+        max-free = 60 * 1024 * 1024 * 1024;
 
         trusted-users = [
           "@wheel"
