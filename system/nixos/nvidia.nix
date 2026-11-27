@@ -56,14 +56,22 @@ in
     services.xserver.videoDrivers = [ "nvidia" ];
 
     # The generator runs `udevadm settle` first, so as a multi-user.target
-    # dependency it held boot until every device was probed (~4s). Only
-    # containers read the CDI spec it writes: start it with docker instead,
-    # which docker-boot already brings up outside the boot path.
-    systemd.services.nvidia-container-toolkit-cdi-generator =
-      lib.mkIf config.hardware.nvidia-container-toolkit.enable
-        {
-          wantedBy = lib.mkForce [ "docker.service" ];
-          before = [ "docker.service" ];
+    # dependency it held boot until every device was probed (~4s). With rootless
+    # Docker running as a user service there is no system docker.service to
+    # attach it to: pull it in via a no-op unit with no ordering edge, so it
+    # still writes /run/cdi in parallel without blocking boot.
+    systemd.services = lib.mkIf config.hardware.nvidia-container-toolkit.enable {
+      nvidia-container-toolkit-cdi-generator.wantedBy = lib.mkForce [ ];
+
+      nvidia-cdi-boot = {
+        description = "Generate Nvidia CDI spec at boot without blocking it";
+        wantedBy = [ "multi-user.target" ];
+        wants = [ "nvidia-container-toolkit-cdi-generator.service" ];
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = "${pkgs.coreutils}/bin/true";
         };
+      };
+    };
   };
 }
