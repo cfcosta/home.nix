@@ -141,28 +141,37 @@ in
             [ -f $HOME/dusk-env.sh ] && . $HOME/dusk-env.sh
           ''
 
-          # Initialize Atuin after ble.sh + prompt/directory hooks so Atuin
-          # attaches to ble.sh's preexec backend, and keep Bash history live-
-          # synced across open terminals via bleopt history_share=1.
+          # Initialize Atuin after ble.sh so Atuin attaches to ble.sh's preexec
+          # backend instead of bash-preexec.sh.
           (mkOrder 1600 ''
             if [[ :$SHELLOPTS: =~ :(vi|emacs): ]]; then
               eval "$(${getExe config.programs.atuin.package} init bash --disable-up-arrow)"
             fi
+          '')
 
+          # Configure ble.sh after starship and zoxide have registered their
+          # functions, then attach ble.sh as the final step of ~/.bashrc.
+          (mkOrder 9999 ''
             if [[ ''${BLE_VERSION-} ]]; then
+              bleopt color_scheme=catppuccin_mocha
               bleopt history_share=1
-              # ble.sh reloads shared history in history-prev, but not inside
-              # history-search (which ~/.inputrc binds Up/Down/Ctrl-P/Ctrl-N to).
-              ble/function#advice before ble/widget/history-search '[[ $bleopt_history_share ]] && ble/builtin/history/option:n'
+              bleopt prompt_ps1_transient=same-dir:trim
+              bleopt complete_menu_style=desc
+              bleopt complete_menu_filter=1
               bleopt exec_errexit_mark=
               bleopt exec_elapsed_mark=
               bleopt exec_exit_mark=
               bleopt prompt_eol_mark=
-            fi
-          '')
 
-          (mkOrder 9999 ''
-            [[ ! ''${BLE_VERSION-} ]] || ble-attach
+              # ble.sh reloads shared history in history-prev, but not inside
+              # history-search (which ~/.inputrc binds Up/Down/Ctrl-P/Ctrl-N to).
+              ble/function#advice before ble/widget/history-search '[[ $bleopt_history_share ]] && ble/builtin/history/option:n'
+
+              ble-import -d contrib/integration/nix-completion
+              ble-import -d contrib/integration/zoxide
+
+              ble-attach
+            fi
           '')
         ];
       };
