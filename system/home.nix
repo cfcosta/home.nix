@@ -7,7 +7,12 @@
 }:
 let
   inherit (builtins) attrNames concatStringsSep;
-  inherit (lib) mapAttrsToList mkForce;
+  inherit (lib)
+    getExe
+    mkForce
+    mkMerge
+    mkOrder
+    ;
 
   completeAliases = map (alias: "complete -F _complete_alias ${alias}") (
     attrNames config.programs.bash.shellAliases
@@ -51,6 +56,11 @@ in
       atuin = {
         enable = true;
 
+        # Home Manager's bash integration unconditionally sources
+        # bash-preexec.sh, which clashes with ble.sh. We initialize Atuin
+        # manually after ble.sh so Atuin uses ble.sh's native preexec backend.
+        enableBashIntegration = false;
+
         flags = [ "--disable-up-arrow" ];
 
         settings = {
@@ -58,16 +68,6 @@ in
           update_check = false;
           style = "compact";
           show_help = false;
-
-          history_filter = [
-            "^ls"
-            "^fg"
-            "^jobs"
-            "^kill"
-            "^pkill"
-            "^reset"
-          ]
-          ++ (map (alias: ''"^${alias}"'') (attrNames config.programs.bash.shellAliases));
         };
       };
 
@@ -99,18 +99,9 @@ in
         };
 
         historySize = 1000000;
-
-        # Ignore common transaction commands and the aliases we've set.
-        historyIgnore = [
-          "ls"
-          "fg"
-          "jobs"
-          "kill"
-          "killall"
-          "pkill"
-          "reset"
-        ]
-        ++ (mapAttrsToList (key: _: key) config.programs.bash.shellAliases);
+        historyFileSize = 1000000;
+        historyControl = [ ];
+        historyIgnore = [ ];
 
         shellOptions = [
           # Default options from home-manager
@@ -129,17 +120,51 @@ in
           "shift_verbose" # Let me know if I shift stupidly.
         ];
 
-        initExtra = ''
-          . ${pkgs.complete-alias}/bin/complete_alias
-          ${concatStringsSep "\n" completeAliases}
+        initExtra = mkMerge [
+          # Load ble.sh early (before completion, ghostty, starship, direnv,
+          # zoxide, and atuin) and attach it at the very end of ~/.bashrc.
+          (mkOrder 50 ''
+            if [[ :$SHELLOPTS: =~ :(vi|emacs): ]]; then
+              source -- "${pkgs.blesh}/share/blesh/ble.sh" --noattach
+            fi
+          '')
 
-          if [ "$(uname -s)" == "Darwin" ]; then
-            export PATH="/run/current-system/sw/bin:$PATH:/opt/homebrew/bin"
-          fi
+          ''
+            . ${pkgs.complete-alias}/bin/complete_alias
+            ${concatStringsSep "\n" completeAliases}
 
-          # shellcheck disable=SC2086
-          [ -f $HOME/dusk-env.sh ] && . $HOME/dusk-env.sh
-        '';
+            if [ "$(uname -s)" == "Darwin" ]; then
+              export PATH="/run/current-system/sw/bin:$PATH:/opt/homebrew/bin"
+            fi
+
+            # shellcheck disable=SC2086
+            [ -f $HOME/dusk-env.sh ] && . $HOME/dusk-env.sh
+          ''
+
+          # Initialize Atuin after ble.sh + prompt/directory hooks so Atuin
+          # attaches to ble.sh's preexec backend, and keep Bash history live-
+          # synced across open terminals via bleopt history_share=1.
+          (mkOrder 1600 ''
+            if [[ :$SHELLOPTS: =~ :(vi|emacs): ]]; then
+              eval "$(${getExe config.programs.atuin.package} init bash --disable-up-arrow)"
+            fi
+
+            if [[ ''${BLE_VERSION-} ]]; then
+              bleopt history_share=1
+              # ble.sh reloads shared history in history-prev, but not inside
+              # history-search (which ~/.inputrc binds Up/Down/Ctrl-P/Ctrl-N to).
+              ble/function#advice before ble/widget/history-search '[[ $bleopt_history_share ]] && ble/builtin/history/option:n'
+              bleopt exec_errexit_mark=
+              bleopt exec_elapsed_mark=
+              bleopt exec_exit_mark=
+              bleopt prompt_eol_mark=
+            fi
+          '')
+
+          (mkOrder 9999 ''
+            [[ ! ''${BLE_VERSION-} ]] || ble-attach
+          '')
+        ];
       };
 
       bat.enable = true;
