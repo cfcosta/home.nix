@@ -37,12 +37,9 @@
     # before the OOM killer.
     zramSwap.enable = true;
 
-    # The default (32 jobs, each allowed all 32 threads) could run ~1000
-    # compilers at once on a big rebuild. 8 jobs of 4 threads still fill the
-    # CPU without thrashing memory or stalling the desktop.
     nix.settings = {
-      max-jobs = 8;
-      cores = 4;
+      max-jobs = "auto";
+      cores = 0;
     };
   };
 }
