@@ -5,7 +5,6 @@ in
 {
   inherit (inputs.llm-agents.packages.${system}) claude-code codex;
 
-  beads-rs = super.callPackage ./beads-rs { src = inputs.beads-rs; };
   dusk-apply = super.callPackage ./dusk-apply { };
   dusk-keymap-switch = super.callPackage ./dusk-keymap-switch { };
   dusk-stdlib = super.callPackage ./dusk-stdlib { };

@@ -50,22 +50,6 @@
         "type": "github"
       }
     },
-    "beads-rs": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794765646,
-        "narHash": "sha256-ZBjPORkPPBBo6/CR/02oAcvltE4zplQOaRhnk/PKd90=",
-        "owner": "delightful-ai",
-        "repo": "beads-rs",
-        "rev": "7751938baa5f84b8619c4291b2932d2d92e46fb3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "delightful-ai",
-        "repo": "beads-rs",
-        "type": "github"
-      }
-    },
     "beancount-nvim": {
       "flake": false,
       "locked": {
@@ -729,11 +713,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796397670,
-        "narHash": "sha256-ST389lu13WKXr+8T5XsVhfuRU2ZIpagGQe+kz8nmDAs=",
+        "lastModified": 1796405620,
+        "narHash": "sha256-PtpGUyS8YgiIsjkx4kc9Ie0JJxgimcMsCPhKpthVJ3g=",
         "owner": "cfcosta",
         "repo": "heiko",
-        "rev": "7335450d3098d7a8e9fc59e14d48d5d8e8a08203",
+        "rev": "f54bd7d417ef0ef75cd2c2227ae7d7801a7dee5d",
         "type": "github"
       },
       "original": {
@@ -1543,11 +1527,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796362494,
-        "narHash": "sha256-50NuKe0o4T/Q0HJgsnxLA3H/5fb3qkBYmT+b6/Vli9c=",
+        "lastModified": 1796405284,
+        "narHash": "sha256-CoeQ/BGhQPIQAOjr5FMg7JSx0ac9TGhjA2t99UJOUAc=",
         "owner": "cfcosta",
         "repo": "nm-wifi",
-        "rev": "ac862edaefdb36326e0186cf01225987a472a943",
+        "rev": "1569e0c01f5b2672da7e932885323155a7cdc5dd",
         "type": "github"
       },
       "original": {
@@ -1782,7 +1766,6 @@
     },
     "root": {
       "inputs": {
-        "beads-rs": "beads-rs",
         "catppuccin": "catppuccin",
         "determinate": "determinate",
         "dusk-shell": "dusk-shell",
@@ -1813,11 +1796,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796401271,
-        "narHash": "sha256-sSu2wpeMPql5ArTDjHPOC2nVjPiten8G1ROCI/fzJFk=",
+        "lastModified": 1796418587,
+        "narHash": "sha256-Nuykrug/G1DJAiS5OjG4xiiRV5nm9i9hS7uNHqW/iyo=",
         "owner": "cfcosta",
         "repo": "rust-dev-tools.nix",
-        "rev": "58fb8efeaf6d0905b41e5130d7c4f52f43a03db6",
+        "rev": "13afee7d32428f2d90dd60ca01bdd4767b9f6a88",
         "type": "github"
       },
       "original": {

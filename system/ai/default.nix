@@ -6,7 +6,7 @@
 
   config = {
     environment.systemPackages = with pkgs; [
-      beads-rs
+      antigravity-cli
       claude-code
       codex
       duskpi
