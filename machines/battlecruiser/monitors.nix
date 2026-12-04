@@ -2,7 +2,7 @@
   config = {
     dusk.system.monitors = [
       {
-        name = "DP-4";
+        name = "DP-1";
 
         bitDepth = 10;
         position = {
@@ -22,7 +22,7 @@
         vrr = true;
       }
       {
-        name = "HDMI-A-2";
+        name = "HDMI-A-1";
 
         bitDepth = 10;
         position = {
@@ -49,10 +49,10 @@
     # whichever monitor the cursor is on.
     dusk.system.nixos.desktop.hyprland.extraLuaConfig = ''
       for _, ws in ipairs({ "1", "2", "3" }) do
-        hl.workspace_rule({ workspace = ws, monitor = "HDMI-A-2" })
+        hl.workspace_rule({ workspace = ws, monitor = "HDMI-A-1" })
       end
       for _, ws in ipairs({ "4", "5", "6" }) do
-        hl.workspace_rule({ workspace = ws, monitor = "DP-4" })
+        hl.workspace_rule({ workspace = ws, monitor = "DP-1" })
       end
     '';
   };

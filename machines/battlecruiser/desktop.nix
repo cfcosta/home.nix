@@ -31,8 +31,8 @@
         # Render the bar on every monitor. caelestia's bar is a left-edge
         # vertical strip (its only supported placement — there's no
         # right-side option), and an empty `excludedScreens` is the default,
-        # so dropping the previous `[ "DP-4" ]` exclusion brings the bar back
-        # onto the portrait monitor alongside HDMI-A-2.
+        # so dropping the previous `[ "DP-1" ]` exclusion brings the bar back
+        # onto the portrait monitor alongside HDMI-A-1.
 
         # Desktop idle: no automatic actions at all. caelestia's defaults
         # lock at 3min, blank the screen at 5min and suspend-then-hibernate
