@@ -3,7 +3,6 @@ let
   inherit (super.stdenv.hostPlatform) system;
 in
 {
-  inherit (inputs.docbert.packages.${system}) docbert docbert-cuda;
   inherit (inputs.llm-agents.packages.${system}) claude-code codex;
 
   beads-rs = super.callPackage ./beads-rs { src = inputs.beads-rs; };

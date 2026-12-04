@@ -15,14 +15,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
-    docbert = {
-      url = "github:cfcosta/docbert";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        rust-dev-tools.follows = "rust-dev-tools";
-        treefmt-nix.follows = "treefmt-nix";
-      };
-    };
     dusk-shell = {
       url = "github:cfcosta/dusk-shell";
       inputs.nixpkgs.follows = "nixpkgs";
