@@ -16,6 +16,7 @@ in
 
     ./ai
     ./options.nix
+    ./rex.nix
     ./security.nix
     ./starship.nix
     ./terminal.nix

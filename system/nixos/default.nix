@@ -27,11 +27,13 @@ in
     inputs.home-manager.nixosModules.default
     inputs.nix-flatpak.nixosModules.nix-flatpak
     inputs.nix-gaming.nixosModules.pipewireLowLatency
+    inputs.rex.nixosModules.default
 
     ../hyprland
     ./boot.nix
     ./networking.nix
     ./nvidia.nix
+    ./rex.nix
     ./sudo.nix
     ./virtualisation.nix
   ];
