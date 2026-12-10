@@ -250,7 +250,7 @@ in
         '';
       };
 
-      ssh.matchBlocks."*".hashKnownHosts = true;
+      ssh.settings."*".HashKnownHosts = true;
       zoxide.enable = true;
     };
 

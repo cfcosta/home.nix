@@ -28,25 +28,19 @@ in
           enable = true;
           enableDefaultConfig = false;
 
-          matchBlocks = {
-            drone = {
-              hostname = "drone";
-              user = "cfcosta";
-              extraOptions = {
+          settings =
+            let
+              drone = HostName: {
+                inherit HostName;
+                User = "cfcosta";
                 RemoteCommand = "/Users/cfcosta/.nix-profile/bin/bash -i -l";
                 RequestTTY = "force";
               };
+            in
+            {
+              drone = drone "drone";
+              drone-local = drone "10.0.0.31";
             };
-
-            drone-local = {
-              hostname = "10.0.0.31";
-              user = "cfcosta";
-              extraOptions = {
-                RemoteCommand = "/Users/cfcosta/.nix-profile/bin/bash -i -l";
-                RequestTTY = "force";
-              };
-            };
-          };
         };
       };
     };

@@ -25,6 +25,10 @@ in
         rootless = {
           inherit (cfg.docker) enable;
           setSocketVariable = true;
+
+          # Weekly `docker system prune -f` as a user timer, catching up on
+          # missed runs after the machine was off.
+          autoPrune.enable = true;
         };
       };
 
@@ -35,31 +39,6 @@ in
         # shutdown, so shutdown takes as long as that write. Shut guests down
         # cleanly instead; none of them needs its in-memory state kept.
         onShutdown = "shutdown";
-      };
-    };
-
-    # NixOS's virtualisation.docker.autoPrune only wires up a timer for the
-    # rootful system service, so mirror it as a user timer for rootless Docker.
-    systemd.user = mkIf cfg.docker.enable {
-      services.docker-prune = {
-        description = "Prune rootless Docker resources";
-        after = [ "docker.service" ];
-        requires = [ "docker.service" ];
-        unitConfig.ConditionUser = "!root";
-        serviceConfig = {
-          Type = "oneshot";
-          Environment = "DOCKER_HOST=unix://%t/docker.sock";
-          ExecStart = "${lib.getExe config.virtualisation.docker.rootless.package} system prune -f";
-        };
-      };
-
-      timers.docker-prune = {
-        description = "Weekly prune of rootless Docker resources";
-        wantedBy = [ "timers.target" ];
-        timerConfig = {
-          OnCalendar = "weekly";
-          Persistent = true;
-        };
       };
     };
 
