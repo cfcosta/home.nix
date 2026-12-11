@@ -26,8 +26,11 @@ setup_darwin_xcode_cli_tools() {
 }
 
 setup_darwin_xcode_license() {
-  if ! which xcodebuild &>/dev/null; then
-    _warn "$(_blue xcodebuild) could not be found, things might behave weirdly."
+  # `/usr/bin/xcodebuild` is an xcrun shim: `which` finds it even when the
+  # real tool is unreachable (DEVELOPER_DIR / xcode-select pointing at a
+  # path without xcodebuild, or Xcode.app not installed). Probe execution.
+  if ! xcodebuild -version &>/dev/null; then
+    _warn "$(_blue xcodebuild) is not usable (no Xcode.app?), skipping license check."
 
     return 0
   fi
