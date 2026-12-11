@@ -1,8 +1,5 @@
-{ config, pkgs, ... }:
-{
-  imports = [
-    ./codex-desktop.nix
-  ];
+{ config, pkgs, ... }: {
+  imports = [ ./codex-desktop.nix ];
 
   config = {
     environment.systemPackages = with pkgs; [
