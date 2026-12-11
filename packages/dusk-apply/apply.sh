@@ -64,7 +64,19 @@ _run "${NIX[@]}" "${CACHE_OPTS[@]}" run "${ROOT}#dusk-system-verify"
 
 case "$(uname -s)" in
 "Darwin")
-	CMD=(sudo "${NIX[@]}" "${CACHE_OPTS[@]}" run nix-darwin -- "$ACTION" --flake "${ROOT}#${HOSTNAME}")
+	if command -v darwin-rebuild &>/dev/null; then
+		CMD=(darwin-rebuild)
+	else
+		CMD=("${NIX[@]}" run --inputs-from "$ROOT" nix-darwin --)
+	fi
+
+	CMD+=("$ACTION" "${CACHE_OPTS[@]}" --flake "${ROOT}#${HOSTNAME}")
+
+	case "$ACTION" in
+	switch | activate | rollback | check)
+		CMD+=(--sudo)
+		;;
+	esac
 	;;
 "Linux")
 	CMD=(nixos-rebuild "$ACTION" "${CACHE_OPTS[@]}" --flake "${ROOT}#${HOSTNAME}")

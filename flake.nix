@@ -163,7 +163,9 @@
             packages = with pkgs; [
               self.formatter.${system}
 
-              (writeShellScriptBin "dusk-apply" "nix run $(pwd)#dusk-apply")
+              (writeShellScriptBin "dusk-apply" ''
+                exec nix run .#dusk-apply -- "$@"
+              '')
             ];
           };
         }
