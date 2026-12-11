@@ -36,8 +36,6 @@
         "whatsapp"
       ];
 
-      caskArgs.no_quarantine = true;
-
       onActivation = {
         autoUpdate = true;
         upgrade = true;
