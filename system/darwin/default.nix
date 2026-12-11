@@ -16,6 +16,13 @@
       '';
     };
 
+    # crates.io rejects fetchurl's default `curl/X Nixpkgs/Y` User-Agent (403).
+    # `fetchurl` lists NIX_CURL_FLAGS in `impureEnvVars`, so anything set on the
+    # daemon's launchd env is forwarded into crate fetches. Value is
+    # whitespace-split downstream, so the UA must not contain literal spaces.
+    launchd.daemons.nix-daemon.serviceConfig.EnvironmentVariables.NIX_CURL_FLAGS =
+      "--user-agent=cfcosta-home-nix/1.0+https://github.com/cfcosta/home.nix";
+
     nix = {
       # Enable building Linux packages using a VM
       linux-builder.enable = true;
